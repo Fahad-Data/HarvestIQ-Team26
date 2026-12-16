@@ -3,9 +3,9 @@
 **Client:** Girna Valley Farmer Producer Company Ltd.
 **Responds to:** BRD LV/DEL/BRD/2026-151 v1.0 (14 Dec 2026)
 **Team:** Team No 26 | **Owner:** Fahad-Data
-**Version:** 0.4 working draft, not yet sent | **Date:** 15 Dec 2026
+**Version:** 0.4 submitted for review, approval pending | **Date:** 15 Dec 2026
 
-Client answers dated 15 Dec and pending proposals are recorded in [the decision log](docs/decisions.md). Proposals require review and communication to the client. Each baseline rule names its source: a BRD section or requirement (R1 to R23), a business rule (Rule 1 to 6, BRD section 11), an open point (OP1 to OP6, BRD section 15), or our own first profile of the twelve files (marked "Profile"). Client decisions override earlier proposals. Where the BRD leaves a point open, this document says so and proposes a handling for the client to approve.
+Client answers dated 15 Dec and pending proposals are recorded in [the decision log](docs/decisions.md). The client requested explicit attribution of each proposed assumption on 16 Dec. Only the first data slice may proceed. Each baseline rule names its source: a BRD section or requirement (R1 to R23), a business rule (Rule 1 to 6, BRD section 11), an open point (OP1 to OP6, BRD section 15), or our own first profile of the twelve files (marked "Profile"). Client decisions override earlier proposals. Where the BRD leaves a point open, this document says so and proposes a handling for the client to approve.
 
 ---
 
@@ -182,7 +182,7 @@ A status note goes to the client every Friday by 6 pm: completed, planned, block
 
 ## 12. Client decisions and remaining assumptions
 
-The client confirmed Q1, Q2, Q6, Q7, Q12 and Q19 on 15 Dec. Use Lasalgaon for all purchases and Pimpalgaon only for sales there. See [decisions.md](docs/decisions.md) for all 24 submitted items, including proposed assumptions for the remaining 18. Send those proposals to the client via the team contact before treating them as settled. This response does not approve the design.
+The client confirmed Q1, Q2, Q6, Q7, Q12 and Q19 on 15 Dec. Use Lasalgaon for all purchases and Pimpalgaon only for sales there. See [decisions.md](docs/decisions.md) for all 24 submitted items, including proposed assumptions for the remaining 18. Yuvi is the confirmed single point of contact for follow-up. This response does not approve the design.
 
 ## 13. Technology, deployment and release
 
@@ -215,5 +215,5 @@ A decision log (`docs/decisions.md`) records each client answer and rule change 
 | | Name | Date |
 |---|---|---|
 | Prepared by | Fahad-Data, Team No 26 | |
-| Sent to client | | |
+| Sent to client | Fahad-Data for Team 26 | 16 Dec 2026, 12:18 pm (LogicVeda) |
 | Approved by client | Client CEO | |
