@@ -1,0 +1,15 @@
+data/
+raw_in/
+.env*
+.venv/
+__pycache__/
+*.csv
+*.xlsx
+*.zip
+*.parquet
+*.db
+*.duckdb*
+*.log
+*.pdf
+*.ipynb
+HANDOVER*
