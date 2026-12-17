@@ -1,8 +1,14 @@
 # HarvestIQ decision log • 17 Dec 2026
 
-Source: Team 26 Client thread, client CEO, 15 Dec 11:44 as displayed. Numbers refer to the submitted list. Design approval is still pending.
+Source: Team 26 Client thread, client CEO, 15 Dec 11:44 as displayed. Numbers refer to the submitted list. Design v0.7 is approved only for the first slice.
 
-## 17 Dec 2026 | Design review
+## 17 Dec 2026, 10:17 am | Limited approval
+
+Swati Pawar, LogicVeda design approval thread, after reviewing the summary: “I approve design v0.7 for the first slice. Please keep to the first slice until I give further written approval.”
+
+Scope: load and reconcile the 12 monthly files and join one month of market prices. No expansion to the full build. This does not turn the 18 proposals into confirmed decisions. Keep this log current and report any failed file loads in the next client update.
+
+## 17 Dec 2026 | Earlier design review
 
 Team 26 sent v0.5 in the new approval thread on 17 Dec. Swati gave a provisional response based on the summary. No design approval was given. Keep work to the first slice.
 
@@ -13,7 +19,7 @@ Team 26 sent v0.5 in the new approval thread on 17 Dec. Swati gave a provisional
 
 ### 17 Dec follow-up to v0.6
 
-Swati requested the split method, the reason and client position for every assumption, and a log of failed market loads. Approval is pending.
+Swati requested the split method, the reason and client position for every assumption, and a log of failed market loads. Approval was pending at this stage.
 
 **Q7 client rule.** April–June Rabi purchases with a blank chawl are stored, split proportionally and labelled unassigned chawl. Do not double count.
 
