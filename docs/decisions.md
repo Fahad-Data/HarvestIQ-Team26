@@ -1,6 +1,15 @@
-# HarvestIQ decision log • 16 Dec 2026
+# HarvestIQ decision log • 17 Dec 2026
 
 Source: Team 26 Client thread, client CEO, 15 Dec 11:44 as displayed. Numbers refer to the submitted list. Design approval is still pending.
+
+## 17 Dec 2026 | Design review
+
+Team 26 sent v0.5 in the new approval thread on 17 Dec. Swati gave a provisional response based on the summary. No design approval was given. Keep work to the first slice.
+
+- Swati confirmed the rules below again. For Q6, other sacks weigh 50 kg. Determine Deola from the purchase point.
+- For Q7, split unassigned stored stock in proportion for reporting. Keep each source row as unassigned. The weights and period have not been provided. See Q8.
+- Preserve public prices and arrivals exactly as received. Do not edit, clean or fill them. Keep check results and match references separately.
+- Account for all 3,747 rows by source file, row number, outcome and reason. Keep assumptions explicit. Use simple English now and Marathi later.
 
 ## Confirmed by the client
 
@@ -22,7 +31,7 @@ Submitted on 16 Dec 2026. The client requested explicit attribution of each assu
 | 3 | **Team 26 assumption (unapproved)** — Keep Vashi and Chandwad sales without a benchmark. Do not substitute a different market. |
 | 4 | **Team 26 assumption (unapproved)** — Match an unambiguous same-variety public quote only. Flag missing or ambiguous mappings. |
 | 5 | **Team 26 assumption (unapproved)** — Use the arithmetic mean of available daily Lasalgaon modal prices in the purchase month for the matching variety. Report days covered. |
-| 8 | **Team 26 assumption (unapproved)** — Use the storage notebook for reconciliation only if supplied and authorised. Keep unassigned stock separate until proportions are known. Other blank chawls remain unknown. |
+| 8 | **Team 26 assumption (unapproved)** — Use the storage notebook for reconciliation only if supplied and authorised. Request the client's weights and period. Until supplied, show the unassigned total. Once confirmed, multiply this total by each share in a separate view. Require shares to sum to 100% and exclude the original pool from allocated totals. Other blank chawls remain unknown. |
 | 9 | **Team 26 assumption (unapproved)** — Apply 4% to the remaining stock each month. |
 | 10 | **Team 26 assumption (unapproved)** — Leave opening and absolute closing balances unknown until supplied. Report net movement. |
 | 11 | **Team 26 assumption (unapproved)** — Closing = opening + purchases − sales − storage losses, adjusted for documented transfers by location. |
