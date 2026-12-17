@@ -7,9 +7,19 @@ Source: Team 26 Client thread, client CEO, 15 Dec 11:44 as displayed. Numbers re
 Team 26 sent v0.5 in the new approval thread on 17 Dec. Swati gave a provisional response based on the summary. No design approval was given. Keep work to the first slice.
 
 - Swati confirmed the rules below again. For Q6, other sacks weigh 50 kg. Determine Deola from the purchase point.
-- For Q7, split unassigned stored stock in proportion for reporting. Keep each source row as unassigned. The weights and period have not been provided. See Q8.
+- For Q7, split unassigned stored stock in proportion for reporting. Keep each source row as unassigned. Apply the proposed basis below. Q8 covers the notebook.
 - Preserve public prices and arrivals exactly as received. Do not edit, clean or fill them. Keep check results and match references separately.
 - Account for all 3,747 rows by source file, row number, outcome and reason. Keep assumptions explicit. Use simple English now and Marathi later.
+
+### 17 Dec follow-up to v0.6
+
+Swati requested the split method, the reason and client position for every assumption, and a log of failed market loads. Approval is pending.
+
+**Q7 client rule.** April–June Rabi purchases with a blank chawl are stored, split proportionally and labelled unassigned chawl. Do not double count.
+
+**Team 26 assumption (allocation basis, unapproved).** For each month, multiply the unassigned quantity by the known valid Rabi purchase quintals for that chawl divided by the total known for all chawls that month. This follows observed volume instead of assuming equal sizes. If that total is zero use April–June known volumes. If still zero, flag the pool as unassigned. Retain the source label. Use the split in place of the pool in totals and check equality before rounding. Swati specified proportional allocation, not the weight formula.
+
+**Public prices.** Load exactly as received. Log every failed file, source, available checksum, time, reason and retry status. Do not edit, clean or fill prices.
 
 ## Confirmed by the client
 
@@ -26,26 +36,26 @@ Team 26 sent v0.5 in the new approval thread on 17 Dec. Swati gave a provisional
 
 Submitted on 16 Dec 2026. The client requested explicit attribution of each assumption, particularly Q18, Q22 and Q23. None of these 18 assumptions has been approved. Only the first data slice may proceed. Report unresolved coverage separately.
 
-| Q | Proposed treatment |
-|---|---|
-| 3 | **Team 26 assumption (unapproved)** — Keep Vashi and Chandwad sales without a benchmark. Do not substitute a different market. |
-| 4 | **Team 26 assumption (unapproved)** — Match an unambiguous same-variety public quote only. Flag missing or ambiguous mappings. |
-| 5 | **Team 26 assumption (unapproved)** — Use the arithmetic mean of available daily Lasalgaon modal prices in the purchase month for the matching variety. Report days covered. |
-| 8 | **Team 26 assumption (unapproved)** — Use the storage notebook for reconciliation only if supplied and authorised. Request the client's weights and period. Until supplied, show the unassigned total. Once confirmed, multiply this total by each share in a separate view. Require shares to sum to 100% and exclude the original pool from allocated totals. Other blank chawls remain unknown. |
-| 9 | **Team 26 assumption (unapproved)** — Apply 4% to the remaining stock each month. |
-| 10 | **Team 26 assumption (unapproved)** — Leave opening and absolute closing balances unknown until supplied. Report net movement. |
-| 11 | **Team 26 assumption (unapproved)** — Closing = opening + purchases − sales − storage losses, adjusted for documented transfers by location. |
-| 13 | **Team 26 assumption (unapproved)** — Retain missing centres as unknown. Use 50 kg provisionally for the 72 raw Gonya purchases without a centre and flag them. Never infer Deola from amount. |
-| 14 | **Team 26 assumption (unapproved)** — Keep conflicting transaction numbers with distinct source row keys and flag both for review. |
-| 15 | **Team 26 assumption (unapproved)** — Use recorded quantity as accepted. Flag rejection notes without subtracting twice. |
-| 16 | **Team 26 assumption (unapproved)** — Use the recorded settlement date for advance adjustments if valid. |
-| 17 | **Team 26 assumption (unapproved)** — Exclude pre-dated payments from average delay and flag for review. |
-| 18 | **Team 26 assumption (unapproved)** — Flag every nonzero difference before rounding. Use converted quantity times rate. Preserve reported values for reconciliation. |
-| 20 | **Team 26 assumption (unapproved)** — Divide total value by total quintals separately for purchases and sales. |
-| 21 | **Team 26 assumption (unapproved)** — Monthly margin per sold quintal = (sales revenue − matched purchase cost) / sold quintals for matched lots only. Show unmatched volume. Keep storage costs separate in R19. |
-| 22 | **Team 26 assumption (unapproved)** — Use all valid purchases for the on-time share. Only verified payments on days 0–7 qualify. Average delay uses verified nonnegative intervals. Show missing and pre-dated counts. |
-| 23 | **Team 26 assumption (unapproved)** — Use recorded links first, then FIFO within known chawl and variety if opening inventory is known. Do not force uncertain allocations. |
-| 24 | **Team 26 assumption (unapproved)** — Propose elapsed days / 30 as months. Apply 0.96 raised to that duration for retained quantity. Charge Rs 35 per quintal-month on each period's starting quantity, prorating fractional months. Count lost value once through lower sale proceeds. |
+| Q | Team assumption | Why | What Swati told us |
+|---|---|---|---|
+| 3 | **Team 26 assumption (unapproved)** — Keep Vashi and Chandwad sales without a benchmark. Do not substitute a different market. | A different market could distort the gap. | Pimpalgaon only for sales there. No Vashi or Chandwad ruling. |
+| 4 | **Team 26 assumption (unapproved)** — Match an unambiguous same-variety public quote only. Flag missing or ambiguous mappings. | Mixing varieties could distort the reference price. | Leave public files unchanged. No variety rule given. |
+| 5 | **Team 26 assumption (unapproved)** — Use the arithmetic mean of available daily Lasalgaon modal prices in the purchase month for the matching variety. Report days covered. | A monthly average limits the effect of a single unusual day. | Undecided on 15 Dec. Record the team assumption. |
+| 8 | **Team 26 assumption (unapproved)** — Use the storage notebook for reconciliation only if supplied and authorised. Use the Q7 method above. Other blank chawls remain unknown. | The transaction files alone cannot verify physical balances. | Split April–June blank Rabi stock in proportion and label it unassigned. Notebook availability undecided. |
+| 9 | **Team 26 assumption (unapproved)** — Apply 4% to the remaining stock each month. | Stock already lost cannot lose weight again. | Undecided on 15 Dec. Record the team assumption. |
+| 10 | **Team 26 assumption (unapproved)** — Leave opening and absolute closing balances unknown until supplied. Report net movement. | Flows alone cannot prove opening inventory. | Undecided on 15 Dec. Record the team assumption. |
+| 11 | **Team 26 assumption (unapproved)** — Closing = opening + purchases − sales − storage losses, adjusted for documented transfers by location. | Transfers change local balances without changing the team total. | Undecided on 15 Dec. Record the team assumption. |
+| 13 | **Team 26 assumption (unapproved)** — Retain missing centres as unknown. Use 50 kg provisionally for the 72 raw Gonya purchases without a centre and flag them. Never infer Deola from amount. | Use the general sack rule where the Deola exception cannot be verified. | Use the buy point. Deola Gonya 45 kg, all other sacks 50 kg. No separate missing-centre instruction. |
+| 14 | **Team 26 assumption (unapproved)** — Keep conflicting transaction numbers with distinct source row keys and flag both for review. | One number can refer to two distinct trades. | Undecided on 15 Dec. Record the team assumption. |
+| 15 | **Team 26 assumption (unapproved)** — Use recorded quantity as accepted. Flag rejection notes without subtracting twice. | A second deduction could understate accepted volume. | Undecided on 15 Dec. Record the team assumption. |
+| 16 | **Team 26 assumption (unapproved)** — Use the recorded settlement date for advance adjustments if valid. | An advance note alone does not prove when settlement occurred. | Undecided on 15 Dec. Record the team assumption. |
+| 17 | **Team 26 assumption (unapproved)** — Exclude pre-dated payments from average delay and flag for review. | Negative delays may reflect advances or entry errors. | Undecided on 15 Dec. Record the team assumption. |
+| 18 | **Team 26 assumption (unapproved)** — Flag every nonzero difference before rounding. Use converted quantity times rate. Preserve reported values for reconciliation. | Preserve small differences until a tolerance is agreed. | Explicitly undecided on 16 Dec. Record as our assumption. |
+| 20 | **Team 26 assumption (unapproved)** — Divide total value by total quintals separately for purchases and sales. | A weighted average reflects the actual volume traded. | Undecided on 15 Dec. Record the team assumption. |
+| 21 | **Team 26 assumption (unapproved)** — Monthly margin per sold quintal = (sales revenue − matched purchase cost) / sold quintals for matched lots only. Show unmatched volume. Keep storage costs separate in R19. | Unsold purchases should not reduce the margin on sold stock. | Undecided on 15 Dec. Record the team assumption. |
+| 22 | **Team 26 assumption (unapproved)** — Use all valid purchases for the on-time share. Only verified payments on days 0–7 qualify. Average delay uses verified nonnegative intervals. Show missing and pre-dated counts. | Dropping missing payments could overstate timely payment. | Explicitly undecided on 16 Dec. Record as our assumption. |
+| 23 | **Team 26 assumption (unapproved)** — Use recorded links first, then FIFO within known chawl and variety if opening inventory is known. Do not force uncertain allocations. | Known links are strongest. Unknown opening stock makes lot assignment unreliable. | Explicitly undecided on 16 Dec. Record as our assumption. |
+| 24 | **Team 26 assumption (unapproved)** — Propose elapsed days / 30 as months. Apply 0.96 raised to that duration for retained quantity. Charge Rs 35 per quintal-month on each period's starting quantity, prorating fractional months. Count lost value once through lower sale proceeds. | A fixed convention makes partial months reproducible. | Undecided on 15 Dec. Record the team assumption. |
 
 ## Checks before publishing
 
