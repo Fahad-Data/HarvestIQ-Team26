@@ -3,7 +3,7 @@
 **Client:** Girna Valley Farmer Producer Company Ltd.
 **Responds to:** BRD LV/DEL/BRD/2026-151 v1.0 (14 Dec 2026)
 **Team:** Team No 26 | **Owner:** Fahad-Data
-**Version:** 0.6 for client review, approval pending | **Date:** 17 Dec 2026
+**Version:** 0.7 for client review, approval pending | **Date:** 17 Dec 2026
 
 Client answers dated 15 Dec and pending proposals are recorded in [the decision log](docs/decisions.md). The client requested explicit attribution of each proposed assumption on 16 Dec. Only the first data slice may proceed. Each baseline rule names its source: a BRD section or requirement (R1 to R23), a business rule (Rule 1 to 6, BRD section 11), an open point (OP1 to OP6, BRD section 15), or our own first profile of the twelve files (marked "Profile"). Client decisions override earlier proposals. Where the BRD leaves a point open, this document says so and proposes a handling for the client to approve.
 
@@ -11,11 +11,11 @@ Client answers dated 15 Dec and pending proposals are recorded in [the decision 
 
 ## Client review | 17 December
 
-This revision follows Swati's reply to v0.5. Use simple English now. Marathi comes later. Written approval is pending.
+This revision follows Swati's replies to v0.5 and v0.6. Use simple English now. Marathi comes later. Written approval is pending.
 
 - Compare **every purchase** with Lasalgaon on the same day (grade A maximum, B modal, C minimum). Use Pimpalgaon only for sales there. Compare Direct exports with the **Lasalgaon maximum on the sale date**.
 - Use the buy point for sack weight. Deola Gonya sacks weigh 45 kg. All other sacks weigh 50 kg. Flag missing buy points. Keep kg and quintal entries in their own units until conversion.
-- For April to June Rabi purchases with a blank store, record storage as **unassigned chawl**. Use the proportional split in R18 once the shares are known.
+- For April to June Rabi purchases with a blank store, record storage as **unassigned chawl**. Apply the proportional split in R18. The basis is a Team 26 assumption recorded under Q7.
 - Match a missing member code by mobile in restricted memory. List missing and ambiguous matches by source reference. Never match by name alone.
 - Keep public market data unchanged. Do not edit, clean or fill it. Report issues separately.
 - Track all 3,747 rows as described in section 4. [The decision log](docs/decisions.md) identifies each open assumption and its owner.
@@ -97,6 +97,8 @@ BRD 8 asks the team to propose how each column is handled and agree it with the 
 
 ## 5. Public market data
 
+Load the market price file exactly as received. Never edit, clean or fill public data. Log every file that fails to load with its source, file name, checksum if available, time, failure reason and retry status. Keep failures out of comparisons, report missing coverage, and retry only from an unchanged source. Store checks separately.
+
 - **What:** daily minimum, maximum and modal price (rupees per quintal) and arrivals for onion at Lasalgaon and Pimpalgaon Baswant, 1 Dec 2025 to the latest date available. (R6, Annexure A.2)
 - **Where:** main source CEDA Agri Market Data (Ashoka University), with the Agmarknet portal to fill the latest weeks and data.gov.in as a check. The data quality note says which source each day came from. (LogicVeda market data note, section 2)
 - **How:** raw files kept exactly as downloaded, with the download date in the file name, never re-saved in Excel. A market-name mapping (for example "Lasalgaon" and "Lasalgaon(Niphad)") is recorded. Checks: one row per market, variety and day; min <= modal <= max; prices positive. Check units without changing the public data. Keep any calculations in separate reports. Retain public downloads or a download script with checksums, and record source credits and exact retrieval steps. (Data note, section 3)
@@ -127,7 +129,7 @@ BRD 8 asks the team to propose how each column is handled and agree it with the 
 | R15 | Gross margin per quintal | Proposed (Q21): monthly revenue from matched sales less their matched purchase cost, divided by matched sold quintals. Exclude unsold stock, report unmatched volume separately and show no ratio when matched quantity is zero. |
 | R16 | Payment delay | Days from purchase date to pay date, by centre and month; share paid within 7 calendar days (Rule 4). Proposed denominator: all valid purchases, with missing or pre-dated payments shown separately and not counted as confirmed on time; confirm with client. |
 | R17 | Volume by village | Quintals bought by village and month |
-| R18 | Chawl stock | Rabi onion into and out of each chawl, by month, with the original unassigned pool kept intact (Q7). For the separate allocation view, multiply that pool by each confirmed chawl share for the stated period. Shares must total 100%. Reconcile to the pool and never add the pool twice. Until weights and period are supplied, show the pool and mark the split pending (Q8) |
+| R18 | Chawl stock | Rabi onion into and out of each chawl, by month, with the original unassigned pool kept intact (Q7). For each month from April to June, split the unassigned Rabi quantity by each chawl’s share of that month’s valid Rabi purchase quintals with a known chawl. If the month has no known quantities, use April–June known quantities. If both totals are zero, keep the pool unassigned and flag it. Keep the source label and count either the split or the pool once. Check that allocations sum to the pool before rounding. |
 | R19 | Storage return | Sale value of stored onion, less its value at harvest (Lasalgaon modal in the purchase month; proposed monthly mean of available daily modal prices, pending client review under Q5), less storage loss at 4 per cent a month, less storage cost at Rs 35 per quintal a month (Rule 5). Confirm stock allocation, holding duration, loss valuation and quantity basis with the client; avoid deducting physical loss twice if sale value already reflects it. |
 | R20 | Arrivals beside prices | Weekly Lasalgaon arrivals next to prices |
 
@@ -246,4 +248,6 @@ A decision log (`docs/decisions.md`) records each client answer and rule change 
 | Revision prepared (v0.5) | Fahad-Data for Team 26 | 17 Dec 2026 |
 | v0.5 sent and provisional feedback received | Swati Pawar via LogicVeda | 17 Dec 2026 |
 | Revision prepared (v0.6) | Fahad-Data for Team 26 | 17 Dec 2026 |
+| v0.6 sent, changes requested | Swati Pawar via LogicVeda | 17 Dec 2026 |
+| Revision prepared (v0.7) | Fahad-Data for Team 26 | 17 Dec 2026 |
 | Approved by client | Client CEO | Pending |
