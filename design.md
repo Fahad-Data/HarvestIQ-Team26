@@ -3,7 +3,7 @@
 **Client:** Girna Valley Farmer Producer Company Ltd.
 **Responds to:** BRD LV/DEL/BRD/2026-151 v1.0 (14 Dec 2026)
 **Team:** Team No 26 | **Owner:** Fahad-Data
-**Version:** 0.4 submitted for review, approval pending | **Date:** 15 Dec 2026
+**Version:** 0.5 for client review, approval pending | **Date:** 17 Dec 2026
 
 Client answers dated 15 Dec and pending proposals are recorded in [the decision log](docs/decisions.md). The client requested explicit attribution of each proposed assumption on 16 Dec. Only the first data slice may proceed. Each baseline rule names its source: a BRD section or requirement (R1 to R23), a business rule (Rule 1 to 6, BRD section 11), an open point (OP1 to OP6, BRD section 15), or our own first profile of the twelve files (marked "Profile"). Client decisions override earlier proposals. Where the BRD leaves a point open, this document says so and proposes a handling for the client to approve.
 
@@ -132,6 +132,20 @@ Headline for the board: share of purchased quintals paid at or above the referen
 
 Every rule and every measure has an automated test that runs on each pull request (Annexure A.5).
 
+### 8.1 Risks and controls for client review
+
+These are Team 26's proposed controls. The 18 open assumptions in the [decision log](docs/decisions.md) still need a decision.
+
+| Risk | What we will do | Evidence for review |
+|---|---|---|
+| Missing or double-counted transactions | Track each source file and row once. Separate exact copies and test rows from repeated transaction numbers with different content. Stop publication if any file fails reconciliation. | Per-file totals for loaded, corrected and set-aside rows, with one disposition and all applicable reasons per row |
+| Personal details in diagnostics | Use names, mobile numbers and remarks only in restricted processing. Log row references and reason codes. Block release if the privacy scan fails. | Redacted exception report and scan result |
+| Incorrect weights or amounts | Apply the confirmed Deola rule. Flag missing centres and show the original and recomputed amounts separately. Keep the rounding tolerance open for review. | Unit exceptions and difference bands by month |
+| Misleading price comparisons | Use same-day Lasalgaon prices for purchases. Record source and grade band. Leave missing or ambiguous matches unpriced and explain the gap. | Match coverage and unmatched reasons |
+| Misstated payment or storage outcomes | Show missing and pre-dated payments separately. Label the proposed denominator and any FIFO scenario as unapproved. Do not infer opening stock. | Exception counts and decision references Q22 and Q23 |
+
+**Review requested.** Please confirm the design or identify changes. We will restrict work to the first slice described in section 11 until written approval.
+
 ## 9. Dashboard, report and data quality note
 
 - **Dashboard (Streamlit, R21):** simple English (client Q19), board view first: gap to market, margin, payment delays and storage return, filtered by month, variety, grade and centre.
@@ -167,7 +181,7 @@ Every rule and every measure has an automated test that runs on each pull reques
 | Date | Milestone |
 |---|---|
 | 15 Dec (platform) / 16 Dec (BRD) | First list of questions to the client; team confirms it has read the BRD |
-| 17 Dec (platform) / 19 Dec (BRD) | This design document submitted and approved; build past the first slice waits for written approval |
+| 17 Dec (Week 1) / 19 Dec (client reply due) | Initial design sent 16 Dec. Reply in the new approval thread with a link and summary by 19 Dec. Written approval remains pending. |
 | 22 Dec | First slice: all twelve files loaded and reconciled, one month of public prices joined |
 | Week of 21 Dec | One client change, answered in two working days (impact, effort, risk) |
 | 26 Dec | Data quality note and clean tables for all months; public data for both markets |
@@ -176,7 +190,7 @@ Every rule and every measure has an automated test that runs on each pull reques
 | 8 to 11 Jan | Client walkthrough |
 | 12 Jan | Release 1.0 and submission |
 
-**Approval gate.** The first slice is the BRD 13 milestone: all twelve files loaded with counts reconciled and one month of public prices joined. Work beyond it (clean tables for all months, measures, dashboard) does not start until the client approves this document in writing; the date sent and the date approved are recorded in section 15 and in the decision log. The platform shows the design approval milestone on 17 Dec, so the document is sent before then.
+**Approval gate.** The first slice is the BRD 13 milestone: all twelve files loaded with counts reconciled and one month of public prices joined. Work beyond it (clean tables for all months, measures, dashboard) does not start until the client approves this document in writing; the date sent and the date approved are recorded in section 15 and in the decision log. The 17 Dec client request asks for a reply by 19 Dec. Submission and approval are separate milestones.
 
 A status note goes to the client every Friday by 6 pm: completed, planned, blocked, and questions pending (BRD 13). Open points not closed by their date appear in it (BRD 15).
 
@@ -215,5 +229,6 @@ A decision log (`docs/decisions.md`) records each client answer and rule change 
 | | Name | Date |
 |---|---|---|
 | Prepared by | Fahad-Data, Team No 26 | |
-| Sent to client | Fahad-Data for Team 26 | 16 Dec 2026, 12:18 pm (LogicVeda) |
-| Approved by client | Client CEO | |
+| Initial design sent to client (v0.4) | Fahad-Data for Team 26 | 16 Dec 2026, 12:18 pm (LogicVeda) |
+| Revision prepared (v0.5) | Fahad-Data for Team 26 | 17 Dec 2026 |
+| Approved by client | Client CEO | Pending |
