@@ -3,11 +3,22 @@
 **Client:** Girna Valley Farmer Producer Company Ltd.
 **Responds to:** BRD LV/DEL/BRD/2026-151 v1.0 (14 Dec 2026)
 **Team:** Team No 26 | **Owner:** Fahad-Data
-**Version:** 0.5 for client review, approval pending | **Date:** 17 Dec 2026
+**Version:** 0.6 for client review, approval pending | **Date:** 17 Dec 2026
 
 Client answers dated 15 Dec and pending proposals are recorded in [the decision log](docs/decisions.md). The client requested explicit attribution of each proposed assumption on 16 Dec. Only the first data slice may proceed. Each baseline rule names its source: a BRD section or requirement (R1 to R23), a business rule (Rule 1 to 6, BRD section 11), an open point (OP1 to OP6, BRD section 15), or our own first profile of the twelve files (marked "Profile"). Client decisions override earlier proposals. Where the BRD leaves a point open, this document says so and proposes a handling for the client to approve.
 
 ---
+
+## Client review | 17 December
+
+This revision follows Swati's reply to v0.5. Use simple English now. Marathi comes later. Written approval is pending.
+
+- Compare **every purchase** with Lasalgaon on the same day (grade A maximum, B modal, C minimum). Use Pimpalgaon only for sales there. Compare Direct exports with the **Lasalgaon maximum on the sale date**.
+- Use the buy point for sack weight. Deola Gonya sacks weigh 45 kg. All other sacks weigh 50 kg. Flag missing buy points. Keep kg and quintal entries in their own units until conversion.
+- For April to June Rabi purchases with a blank store, record storage as **unassigned chawl**. Use the proportional split in R18 once the shares are known.
+- Match a missing member code by mobile in restricted memory. List missing and ambiguous matches by source reference. Never match by name alone.
+- Keep public market data unchanged. Do not edit, clean or fill it. Report issues separately.
+- Track all 3,747 rows as described in section 4. [The decision log](docs/decisions.md) identifies each open assumption and its owner.
 
 ## 1. Purpose and scope
 
@@ -78,15 +89,17 @@ BRD 8 asks the team to propose how each column is handled and agree it with the 
 | MARKET | Purchases: Chandwad, Umrane or Deola centre, or blank (792 rows). Sales: Lasalgaon (2 spellings), Pimpalgaon (2 spellings), Vashi, Chandwad, Direct (export) | Purchases: centre from this column; blank shown as "centre not recorded". Sales: map spellings to one market id | R9, R16; client confirmation (section 12) |
 | PAY_DATE | Blank on 259 purchase rows; 30 purchases paid before the purchase date | Blank: "not paid / not recorded", listed. Before purchase: listed and not counted as on time until the client says whether these are advances or typing errors | R16, Rule 4; client confirmation (section 12) |
 | REMARKS | moisture, rain damage, advance adj, rejected n bags, chawl stock | Extract approved categorical flags and numeric bag-weight exceptions inside the restricted raw stage; never persist free-text remarks outside raw storage | Rule 1; client confirmation (section 12) |
-| CHAWL_NO | C1, C2, c2, C3, Chawl-4; blank on 1,427 rows | Map to C1 to C4. Blank April–June Rabi purchases: stored in unassigned chawl. Other blanks unknown | R18, client Q7 |
+| CHAWL_NO | C1, C2, c2, C3, Chawl-4; blank on 1,427 rows | Map to C1 to C4. Blank April–June Rabi purchases: stored in unassigned chawl. Use the proportional reporting rule in R18. Other blanks unknown | R18, client Q7 |
 
 **Reconciliation (R2, acceptance 1):** for every file, rows received = rows loaded + rows loaded with a correction + rows set aside. The run log records the counts per file; a test fails the build if they do not add up.
+
+**Row register.** Key each of the 3,747 input rows by source file and original data row number. Record one outcome (loaded, loaded with correction, or set aside) and a reason even for unchanged rows (passed checks). Keep all flags on that one entry. For example, a test row that is also a duplicate counts once. Compare the register with all 12 source counts and stop if any key is missing, repeated or extra. The profile covers 3,213 purchases and 534 sales. Final outcome counts require a run and are not claimed here.
 
 ## 5. Public market data
 
 - **What:** daily minimum, maximum and modal price (rupees per quintal) and arrivals for onion at Lasalgaon and Pimpalgaon Baswant, 1 Dec 2025 to the latest date available. (R6, Annexure A.2)
 - **Where:** main source CEDA Agri Market Data (Ashoka University), with the Agmarknet portal to fill the latest weeks and data.gov.in as a check. The data quality note says which source each day came from. (LogicVeda market data note, section 2)
-- **How:** raw files kept exactly as downloaded, with the download date in the file name, never re-saved in Excel. A market-name mapping (for example "Lasalgaon" and "Lasalgaon(Niphad)") is recorded. Checks: one row per market, variety and day; min <= modal <= max; prices positive. Verify arrivals units and convert to quintals. Retain public downloads or a download script with checksums, and record source credits and exact retrieval steps. (Data note, section 3)
+- **How:** raw files kept exactly as downloaded, with the download date in the file name, never re-saved in Excel. A market-name mapping (for example "Lasalgaon" and "Lasalgaon(Niphad)") is recorded. Checks: one row per market, variety and day; min <= modal <= max; prices positive. Check units without changing the public data. Keep any calculations in separate reports. Retain public downloads or a download script with checksums, and record source credits and exact retrieval steps. (Data note, section 3)
 - **Gaps:** missing days are listed per market, not filled silently. If a comparison uses the previous trading day, the report says so and counts how often. For the acceptance measure, a purchase without a same-day price remains unmatched with the reason; any prior-day comparison is separately labelled and not counted as a same-day match. (R7, acceptance 2)
 - **Variety on the day:** Agmarknet may report several onion varieties per day; use only unambiguous variety matches pending client review (Q4). (Data note, section 4; client confirmation)
 
@@ -114,7 +127,7 @@ BRD 8 asks the team to propose how each column is handled and agree it with the 
 | R15 | Gross margin per quintal | Proposed (Q21): monthly revenue from matched sales less their matched purchase cost, divided by matched sold quintals. Exclude unsold stock, report unmatched volume separately and show no ratio when matched quantity is zero. |
 | R16 | Payment delay | Days from purchase date to pay date, by centre and month; share paid within 7 calendar days (Rule 4). Proposed denominator: all valid purchases, with missing or pre-dated payments shown separately and not counted as confirmed on time; confirm with client. |
 | R17 | Volume by village | Quintals bought by village and month |
-| R18 | Chawl stock | Rabi onion into and out of each chawl, by month, with a separate unassigned category (client Q7) |
+| R18 | Chawl stock | Rabi onion into and out of each chawl, by month, with the original unassigned pool kept intact (Q7). For the separate allocation view, multiply that pool by each confirmed chawl share for the stated period. Shares must total 100%. Reconcile to the pool and never add the pool twice. Until weights and period are supplied, show the pool and mark the split pending (Q8) |
 | R19 | Storage return | Sale value of stored onion, less its value at harvest (Lasalgaon modal in the purchase month; proposed monthly mean of available daily modal prices, pending client review under Q5), less storage loss at 4 per cent a month, less storage cost at Rs 35 per quintal a month (Rule 5). Confirm stock allocation, holding duration, loss valuation and quantity basis with the client; avoid deducting physical loss twice if sale value already reflects it. |
 | R20 | Arrivals beside prices | Weekly Lasalgaon arrivals next to prices |
 
@@ -231,4 +244,6 @@ A decision log (`docs/decisions.md`) records each client answer and rule change 
 | Prepared by | Fahad-Data, Team No 26 | |
 | Initial design sent to client (v0.4) | Fahad-Data for Team 26 | 16 Dec 2026, 12:18 pm (LogicVeda) |
 | Revision prepared (v0.5) | Fahad-Data for Team 26 | 17 Dec 2026 |
+| v0.5 sent and provisional feedback received | Swati Pawar via LogicVeda | 17 Dec 2026 |
+| Revision prepared (v0.6) | Fahad-Data for Team 26 | 17 Dec 2026 |
 | Approved by client | Client CEO | Pending |
