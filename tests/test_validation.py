@@ -54,3 +54,37 @@ class FirstSlice(unittest.TestCase):
             load_month(StringIO(pd.DataFrame([self.row]).to_csv(index=False)),"2026-04")
         self.assertEqual(len(out.getvalue().splitlines()),17)
         self.assertNotIn("PrivateName",out.getvalue())
+
+
+    def test_archive_reports(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from zipfile import ZipFile
+        from pipeline.validate import validate_archive
+
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            archive = out / "raw.zip"
+            with ZipFile(archive, "w") as z:
+                for m in pd.period_range("2025-12", "2026-11", freq="M"):
+                    row = dict(self.row, TXN_DATE=f"{m}-01", PAY_DATE=f"{m}-03")
+                    sample = pd.DataFrame([row, row, dict(row, REMARKS="Demo")])
+                    z.writestr(m.strftime("GVFPC_txn_%Y_%m.csv"), sample.to_csv(index=False))
+            log = StringIO()
+            with redirect_stdout(log):
+                totals = validate_archive(archive, out)
+            self.assertEqual(len(log.getvalue().splitlines()), 204)
+            self.assertEqual(sum(x["kept_for_processing"] for x in totals), 12)
+            exceptions = pd.read_csv(out / "exceptions.csv")
+            self.assertEqual(len(exceptions), 24)
+            self.assertEqual(set(exceptions.reason), {"test_marker", "exact_duplicate"})
+            self.assertFalse(exceptions.duplicated(["source_file", "source_row"]).any())
+            for path in out.glob("*.csv"):
+                self.assertNotIn("PrivateName", path.read_text())
+                self.assertNotIn("0000000000", path.read_text())
+            with ZipFile(archive, "w") as z:
+                z.writestr("unexpected.csv", "x")
+            with self.assertRaises(ValueError):
+                validate_archive(archive, out)
