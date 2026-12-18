@@ -102,3 +102,63 @@ def load_month(stream, month):
     for field, flagged in counts.items():
         print(f"{month} {field}: {flagged} flagged of {len(register)}")
     return counts, register
+
+
+def validate_archive(archive, output):
+    """Validate the twelve monthly inputs. Only write safe row references and counts."""
+    from pathlib import Path
+    from zipfile import ZipFile
+    from collections import Counter
+
+    months = ["2025-12"] + [f"2026-{i:02d}" for i in range(1, 12)]
+    expected = {f"GVFPC_txn_{m.replace('-', '_')}.csv": m for m in months}
+    totals, lines, seen = [], [], set()
+    with ZipFile(archive) as z:
+        files = [f for f in z.namelist() if f.lower().endswith(".csv")]
+        if Counter(files) != Counter(expected.keys()):
+            raise ValueError("Missing, repeated or unexpected monthly file")
+        for filename, month in expected.items():
+            try:
+                with z.open(filename) as stream:
+                    frame = pd.read_csv(stream, dtype=str, keep_default_na=False,
+                                        skip_blank_lines=False, encoding="utf-8-sig")
+                counts, rows = inspect_month(frame, month)
+            except Exception:
+                raise ValueError(f"{filename}: input or schema failure") from None
+            for field, count in counts.items():
+                print(f"{month} {field}: {count} flagged of {len(rows)}")
+            stop = ("TXN_DATE", "TYPE", "VARIETY", "GRADE", "UNIT", "CHAWL_NO",
+                    "QTY", "RATE", "AMOUNT")
+            if any(counts[k] for k in stop):
+                raise ValueError(f"{filename}: blocking field checks failed")
+            excluded = 0
+            for item, key in zip(rows, frame[FIELDS].itertuples(index=False, name=None),
+                                 strict=True):
+                reasons = list(item["set_aside"])
+                if key in seen and "exact_duplicate" not in reasons:
+                    reasons.append("exact_duplicate")
+                seen.add(key)
+                excluded += bool(reasons)
+                lines.append((filename, item["source_row"], "|".join(reasons),
+                              "|".join(item["review"])))
+            totals.append({"source_file": filename, "received": len(frame),
+                           "kept_for_processing": len(frame) - excluded,
+                           "set_aside": excluded, **counts})
+    register = pd.DataFrame(lines, columns=["source_file", "source_row", "reason", "review_fields"])
+    if register.duplicated(["source_file", "source_row"]).any() or len(register) != sum(
+            item["received"] for item in totals):
+        raise ValueError("Source row reconciliation failed")
+    dest = Path(output)
+    dest.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(totals).to_csv(dest / "column_checks.csv", index=False)
+    register[register.reason != ""].to_csv(dest / "exceptions.csv", index=False)
+    return totals
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="Validate the first-slice transaction ZIP")
+    parser.add_argument("archive")
+    parser.add_argument("--output", default="data/validation")
+    args = parser.parse_args()
+    validate_archive(args.archive, args.output)
