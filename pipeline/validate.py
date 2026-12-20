@@ -222,6 +222,56 @@ def load_month(
 
     return counts, register
 
+def write_outcomes(register, totals, dest):
+    """Reconcile every raw record without exporting transaction values.
+
+    source_row is the one-based data ordinal used by exceptions.csv.
+    csv_record counts the header as record 1 for the raw loader.
+    No corrections are applied to inputs at this stage.
+    """
+    import duckdb
+
+    reports = register.copy()
+    reports["csv_record"] = reports.source_row + 1
+    reports["status"] = reports.reason.ne("").map(
+        {True: "set aside", False: "loaded"}
+    )
+    reasons = {
+        "exact_duplicate": "Exact copy of an earlier transaction",
+        "test_marker": "Test or demo marker in source data",
+    }
+    reports["reason"] = reports.reason.map(
+        lambda value: " | ".join(reasons[key] for key in value.split("|") if key)
+    )
+    monthly = pd.DataFrame(totals)[["source_file", "received", "set_aside"]]
+    with duckdb.connect(":memory:") as db:
+        db.register("monthly", monthly)
+        db.register("outcomes", reports)
+        counts = db.execute("""
+            WITH raw_keys AS (
+                SELECT source_file, i AS source_row FROM monthly,
+                    LATERAL range(1, received + 1) AS records(i)
+            )
+            SELECT source_file, count(*) AS received,
+                count(*) FILTER (WHERE status = 'loaded') AS loaded,
+                count(*) FILTER (WHERE status = 'loaded with correction') AS corrected,
+                count(*) FILTER (WHERE status = 'set aside') AS set_aside
+            FROM raw_keys LEFT JOIN outcomes USING (source_file, source_row)
+            GROUP BY source_file ORDER BY source_file
+        """).df()
+    expected = monthly.sort_values("source_file").reset_index(drop=True)
+    if (
+        not counts[["source_file", "received", "set_aside"]].equals(expected)
+        or not (counts.loaded + counts.corrected + counts.set_aside).equals(counts.received)
+        or reports.loc[reports.status == "set aside", "reason"].eq("").any()
+    ):
+        raise ValueError("Incomplete raw row outcomes")
+
+    reports.to_csv(dest / "row_outcomes.csv", index=False)
+    reports[reports.status == "set aside"].to_csv(dest / "set_aside.csv", index=False)
+    counts.to_csv(dest / "outcome_counts.csv", index=False)
+
+
 def validate_archive(archive, output):
     """Validate twelve monthly inputs and write safe reports."""
 
@@ -327,6 +377,8 @@ def validate_archive(archive, output):
 
     dest = Path(output)
     dest.mkdir(parents=True, exist_ok=True)
+
+    write_outcomes(register, totals, dest)
 
     pd.DataFrame(totals).to_csv(
         dest / "column_checks.csv",
