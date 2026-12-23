@@ -76,3 +76,10 @@ Recorded 23 December from the client thread. These entries update the display an
 - **Unverified planning assumption, 19:14.** Of 1,140 requested statements, 420 members appear matchable by code. The other 720 (63.2%) are at risk pending roster reconciliation. This is not a verified unmatched count. Do not issue statements for unverified identities. Request the authorised roster and keep it and the exception list outside Git.
 - **Proposed scope, not approved.** The 500-unmatched effort scenario is distinct from the 720-at-risk assumption. January estimate: 24 person-days total including 8 for the 420 code matches. Defer advanced filters, extra charts, drill-downs and custom exports if accepted. Re-estimate if the case changes.
 - **Requested for 5 January 2027.** A restricted preliminary list identifying each pending member and the reason is subject to roster access and delivery confirmation. Use codes in project outputs. No list of names in the repository, logs or dashboard. The coordinator still needs to confirm feasibility and obtain a written decision before a full run.
+
+
+## 23 December 2026 | Interim display instruction and January scope
+
+- **Interim instruction, not a final decision.** The CEO clarified that the Chairman's request to show Lasalgaon modal for all grades is interim. This supersedes the display status in the 22 December entry. Retain the audited A maximum, B modal and C minimum, with the modal shown separately. Existing dashboard calculations and figures stay unchanged.
+- **Only scope requested for approval:** the limited January case, 24 person-days including 8 for the 420 code matches, based on the 500-unmatched effort scenario. No statement for the 720 before the February meeting. The preliminary restricted list is due 5 January 2027. Identity verification requires an authorised roster.
+- **Sensitivity only:** issuing all 1,140 is outside this request. Extrapolating the extra 16 days for 500 cases over 720 cases gives 8 + 16 × 720 / 500 = 31.04, rounded up to 32 person-days. This is a planning estimate subject to roster quality and verification, not a delivery commitment.
