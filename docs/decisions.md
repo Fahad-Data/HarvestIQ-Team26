@@ -66,3 +66,13 @@ Submitted on 16 Dec 2026. The client requested explicit attribution of each assu
 ## Checks before publishing
 
 For Q12 match only unique mobile-to-code mappings inside restricted processing. Flag collisions by row reference only. For Q6, 67 raw rows changed. Differences above 1% rose from 148 to 213. Verify the unit basis with the accountant before final reconciliation. These counts include duplicates and tests.
+
+
+## 22 December 2026 | Member statements and the grade comparison
+
+Recorded 23 December from the client thread. These entries update the display and change request only.
+
+- **Confirmed by the CEO, 17:55.** Keep the same-day Lasalgaon maximum for A, modal for B and minimum for C as the audited comparison. Show the modal for all grades in a separate labelled column for context only. A sample statement is authorised for review. Do not replace the benchmark.
+- **Unverified planning assumption, 19:14.** Of 1,140 requested statements, 420 members appear matchable by code. The other 720 (63.2%) are at risk pending roster reconciliation. This is not a verified unmatched count. Do not issue statements for unverified identities. Request the authorised roster and keep it and the exception list outside Git.
+- **Proposed scope, not approved.** The 500-unmatched effort scenario is distinct from the 720-at-risk assumption. January estimate: 24 person-days total including 8 for the 420 code matches. Defer advanced filters, extra charts, drill-downs and custom exports if accepted. Re-estimate if the case changes.
+- **Requested for 5 January 2027.** A restricted preliminary list identifying each pending member and the reason is subject to roster access and delivery confirmation. Use codes in project outputs. No list of names in the repository, logs or dashboard. The coordinator still needs to confirm feasibility and obtain a written decision before a full run.
