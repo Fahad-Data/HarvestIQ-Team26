@@ -13,3 +13,5 @@ __pycache__/
 *.pdf
 *.ipynb
 HANDOVER*
+agmarknet_api_key.txt
+ceda_api_key.txt
