@@ -83,3 +83,22 @@ Recorded 23 December from the client thread. These entries update the display an
 - **Interim instruction, not a final decision.** The CEO clarified that the Chairman's request to show Lasalgaon modal for all grades is interim. This supersedes the display status in the 22 December entry. Retain the audited A maximum, B modal and C minimum, with the modal shown separately. Existing dashboard calculations and figures stay unchanged.
 - **Only scope requested for approval:** the limited January case, 24 person-days including 8 for the 420 code matches, based on the 500-unmatched effort scenario. No statement for the 720 before the February meeting. The preliminary restricted list is due 5 January 2027. Identity verification requires an authorised roster.
 - **Sensitivity only:** issuing all 1,140 is outside this request. Extrapolating the extra 16 days for 500 cases over 720 cases gives 8 + 16 × 720 / 500 = 31.04, rounded up to 32 person-days. This is a planning estimate subject to roster quality and verification, not a delivery commitment.
+
+## Member statement scenarios — 720 unresolved members
+
+**Context:** The 720 figure is a planning estimate of members at risk pending roster reconciliation. It is not a verified count of unmatched members.
+
+**Scenario A — Full scope**
+- Generate individual statements only for members whose identities have been successfully verified against an authorised roster.
+- If identity verification fails, issue a pending notice instead of an individual statement.
+- Never generate a statement using an unverified identity.
+
+**Scenario B — No change**
+- No individual member statements will be generated.
+- The existing scope and delivery position remain unchanged.
+
+**Approval status:** These are documented planning scenarios, not approved client decisions. Written client confirmation is required before implementation.
+
+**Dependency:** Obtain the authorised member roster and written client confirmation before generating or distributing individual statements.
+
+**Privacy:** Keep the authorised roster, identity-matching details and member-level exception list outside Git.
