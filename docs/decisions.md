@@ -102,3 +102,16 @@ Recorded 23 December from the client thread. These entries update the display an
 **Dependency:** Obtain the authorised member roster and written client confirmation before generating or distributing individual statements.
 
 **Privacy:** Keep the authorised roster, identity-matching details and member-level exception list outside Git.
+
+## Scope clarification | Pending client confirmation
+
+The proposed four deferred items are:
+
+1. Advanced filters
+2. Extra charts
+3. Transaction drill-downs
+4. Customised exports
+
+These are proposed as the only items moving out of the current delivery scope. Existing dashboard figures and core functionality are to remain unchanged.
+
+Status: Awaiting written client confirmation.
