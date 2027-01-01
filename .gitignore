@@ -15,3 +15,10 @@ __pycache__/
 HANDOVER*
 agmarknet_api_key.txt
 ceda_api_key.txt
+
+private/
+
+# Approved public Agmarknet files for Week 3 handoff
+!docs/week3-public-market-data/agmarknet_missing_dates.csv
+!docs/week3-public-market-data/lasalgaon_onion_2025-12_to_2026-11.csv
+!docs/week3-public-market-data/pimpalgaon_baswant_onion_2025-12_to_2026-11.csv
