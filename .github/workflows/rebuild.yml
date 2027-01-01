@@ -1,0 +1,16 @@
+name: Container rebuild
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build image from tracked files
+        run: git archive HEAD | docker build -t harvestiq-check -
+      - name: Exercise the synthetic two-pass rebuild without network access
+        run: docker run --rm --network none harvestiq-check
