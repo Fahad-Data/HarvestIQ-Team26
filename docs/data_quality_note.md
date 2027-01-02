@@ -1,6 +1,6 @@
-# Data quality note | First slice | 1 January 2027
+# Data quality note | First slice | 2 January 2027
 
-Team 26 • Restricted inputs stay outside Git. This audit covers December 2025 through November 2026. Client review is pending. No member statement is authorised.
+Team 26 • Restricted inputs stay outside Git. This audit covers December 2025 through November 2026. The client approved the November method only. Full review is pending. No member statement is authorised.
 
 ## Load reconciliation
 
@@ -85,6 +85,15 @@ Counts overlap. A flag alone does not discard a record. Review counts come from 
 
 ## November pilot and release gate
 
-111 of 225 retained records had a same-day secondary quote, comprising 94 of 191 purchases and 17 of 34 sales. These are exploratory results. Verification against both original Agmarknet downloads remains outstanding. Missing prices must remain explicit. Do not carry prices forward.
+Both original exports documented by Yuvi matched their recorded SHA-256 digests after restoring line endings in memory. No source value was changed. The [verification script](../scripts/november.py) checks units, key uniqueness, date range, price order and the missing-date register.
+
+| Market | Export rows | Observed days | Missing dates | November rows |
+|---|---:|---:|---:|---:|
+| Lasalgaon | 333 | 266 | 99 | 36 |
+| Pimpalgaon Baswant | 370 | 289 | 76 | 40 |
+
+A date with no observation does not establish a closure. Of 76 November bands, 55 were eligible. We used Local Red and Unhali (Rabi), excluded 20 Pole quotes without a confirmed mapping and withheld the one Red FAQ quote as instructed on 2 January. No prior-day substitution was used.
+
+The join preserved all 225 distinct file and CSV record pairs. 107 purchases and 18 sales matched. The [findings](findings_report.md) account for all 100 unmatched transactions, including two B and two C purchases on 18 November. The method is approved for this first slice only.
 
 Reproduce with the private validation register, column checks, outcome counts and coded measures. The 18 assumptions remain subject to the [decision log](decisions.md). Hold expansion pending written approval.

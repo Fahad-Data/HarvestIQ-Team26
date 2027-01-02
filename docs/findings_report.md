@@ -1,6 +1,6 @@
 # HarvestIQ | First-slice findings
 
-Team 26 • 1 January 2027 • Internal draft for the 5 January discussion
+Team 26 • 2 January 2027 • Internal draft for the 5 January discussion
 
 ## What is ready to review?
 
@@ -21,11 +21,19 @@ Of 125 retained purchases with no code, 108 had a unique valid phone match under
 
 The gap between 420 distinct codes and 1,140 requested statements is a planning risk. We cannot verify 720 unmatched members or infer zero activity. No individual statements are approved. Keep this change request separate from the current release.
 
-## Can we rely on November prices?
+## What did the November check establish?
 
-No. The secondary pilot matched 111 of 225 retained November transactions. The remaining 114 have no match in that pilot. This is a coverage measure, not a finding about fair prices. The original Lasalgaon and Pimpalgaon Baswant exports have not been independently verified.
+On 2 January the client approved the November method only. Of 225 retained transactions, 125 had an eligible same-day benchmark (55.6%). All 111 earlier prices were reproduced and 14 rows gained a match. This result measures coverage. It cannot establish fair pricing for the year or support member statements.
 
-Before reporting a comparison, check both originals against their recorded digests. Compare November dates, market, grade, units and prices. Preserve unmatched rows and explain any disagreement. Require one outcome per source file and CSV record, with no increase in the 225-row denominator.
+| November flow | Retained | Matched | Unmatched |
+|---|---:|---:|---:|
+| Purchases | 191 | 107 | 84 |
+| Sales | 34 | 18 | 16 |
+| Total | 225 | 125 | 100 |
+
+Among the 100 unmatched rows, 87 lack an observation for the market and day, eight sales involve other markets, one lacks a qualifying variety and four purchases are excluded by grade. The client declined the 18 November Lasalgaon Red FAQ exception. Two B and two C purchases stay unmatched. No price was carried forward.
+
+See the [quality note](data_quality_note.md) and [reproducible check](../scripts/november.py). The file and CSV record identify each retained row exactly once.
 
 ## Decisions for the review
 
