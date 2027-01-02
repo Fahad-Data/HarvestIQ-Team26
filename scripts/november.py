@@ -100,10 +100,9 @@ def main(args):
     if len(args) != 4:
         raise SystemExit(__doc__)
     data = prices(args[:2], args[2])
-    for flag in (False, True):
-        print("Sensitivity only" if flag else "Local only")
-        with TemporaryDirectory() as tmp:
-            run(data, args[3], Path(tmp), flag)
+    # 2 January: the client has not approved FAQ eligibility.
+    with TemporaryDirectory() as tmp:
+        run(data, args[3], Path(tmp))
 
 
 if __name__ == "__main__":
